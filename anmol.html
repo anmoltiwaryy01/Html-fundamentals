@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Happy Raksha Bandhan ❤️</title>
+
+    <style>
+
+        /* =========================
+           BASIC SETTINGS
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-family: Arial, sans-serif;
+
+            background:
+                radial-gradient(
+                    circle at top left,
+                    #ffd6e7,
+                    transparent 35%
+                ),
+                radial-gradient(
+                    circle at bottom right,
+                    #d9c2ff,
+                    transparent 35%
+                ),
+                linear-gradient(
+                    135deg,
+                    #fff0f6,
+                    #f5edff
+                );
+
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+
+        /* =========================
+           MAIN CARD
+        ========================= */
+
+        .card {
+
+            width: 90%;
+            max-width: 600px;
+
+            padding: 45px 30px;
+
+            text-align: center;
+
+            background: rgba(255,255,255,0.78);
+
+            backdrop-filter: blur(15px);
+
+            border-radius: 30px;
+
+            box-shadow:
+                0 20px 60px
+                rgba(120,70,120,0.2);
+
+            animation: appear 1s ease;
+        }
+
+
+        /* =========================
+           RAKHI
+        ========================= */
+
+        .rakhi {
+
+            font-size: 70px;
+
+            margin-bottom: 10px;
+
+            animation: floating 3s ease-in-out infinite;
+        }
+
+
+        /* =========================
+           HEADING
+        ========================= */
+
+        h1 {
+
+            font-size: 45px;
+
+            color: #d63384;
+
+            margin-bottom: 15px;
+        }
+
+
+        .subtitle {
+
+            color: #555;
+
+            font-size: 18px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .message {
+
+            color: #666;
+
+            font-size: 17px;
+
+            line-height: 1.8;
+
+            margin-bottom: 25px;
+        }
+
+
+        /* =========================
+           OPEN SURPRISE BUTTON
+        ========================= */
+
+        .start-btn {
+
+            border: none;
+
+            padding: 15px 30px;
+
+            border-radius: 50px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ff4f9a,
+                    #b45cff
+                );
+
+            color: white;
+
+            font-size: 17px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 10px 25px
+                rgba(210,80,170,0.3);
+
+            transition: 0.3s;
+        }
+
+
+        .start-btn:hover {
+
+            transform:
+                translateY(-3px)
+                scale(1.04);
+        }
+
+
+        /* =========================
+           QUESTION
+        ========================= */
+
+        #questionBox {
+
+            margin-top: 30px;
+
+            animation: appear 0.7s ease;
+        }
+
+
+        #questionBox h2 {
+
+            color: #444;
+
+            margin-bottom: 10px;
+        }
+
+
+        #questionBox p {
+
+            color: #888;
+
+            margin-bottom: 25px;
+        }
+
+
+        /* =========================
+           BUTTON AREA
+        ========================= */
+
+        .buttons {
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            gap: 20px;
+
+            min-height: 80px;
+
+            position: relative;
+        }
+
+
+        /* =========================
+           YES BUTTON
+        ========================= */
+
+        #yesBtn {
+
+            border: none;
+
+            padding: 14px 28px;
+
+            border-radius: 50px;
+
+            background: #ff4f81;
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition:
+                left 0.2s ease,
+                top 0.2s ease;
+        }
+
+
+        /* =========================
+           NO BUTTON
+        ========================= */
+
+        #noBtn {
+
+            border: none;
+
+            padding: 14px 28px;
+
+            border-radius: 50px;
+
+            background: #eeeeee;
+
+            color: #444;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+
+        #noBtn:hover {
+
+            transform: scale(1.05);
+        }
+
+
+        /* =========================
+           HIDDEN
+        ========================= */
+
+        .hidden {
+
+            display: none;
+        }
+
+
+        /* =========================
+           HEARTS
+        ========================= */
+
+        .heart {
+
+            position: absolute;
+
+            font-size: 25px;
+
+            animation:
+                heartFall
+                linear
+                infinite;
+
+            opacity: 0.7;
+
+            pointer-events: none;
+        }
+
+
+        /* =========================
+           FINAL PAGE
+        ========================= */
+
+        #finalPage {
+
+            display: none;
+
+            text-align: center;
+        }
+
+
+        #finalPage h1 {
+
+            font-size: 48px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .final-message {
+
+            font-size: 19px;
+
+            line-height: 1.8;
+
+            color: #555;
+
+            margin-bottom: 25px;
+        }
+
+
+        .big-heart {
+
+            font-size: 70px;
+
+            animation:
+                heartbeat
+                1.5s
+                infinite;
+        }
+
+
+        /* =========================
+           ANIMATIONS
+        ========================= */
+
+        @keyframes appear {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(25px)
+                    scale(0.95);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0)
+                    scale(1);
+            }
+        }
+
+
+        @keyframes floating {
+
+            0%, 100% {
+
+                transform:
+                    translateY(0);
+            }
+
+            50% {
+
+                transform:
+                    translateY(-12px);
+            }
+        }
+
+
+        @keyframes heartFall {
+
+            0% {
+
+                transform:
+                    translateY(-100px)
+                    rotate(0deg);
+
+                opacity: 0;
+            }
+
+            20% {
+
+                opacity: 0.8;
+            }
+
+            100% {
+
+                transform:
+                    translateY(110vh)
+                    rotate(360deg);
+
+                opacity: 0;
+            }
+        }
+
+
+        @keyframes heartbeat {
+
+            0%, 100% {
+
+                transform: scale(1);
+            }
+
+            50% {
+
+                transform: scale(1.2);
+            }
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 600px) {
+
+            .card {
+
+                padding: 35px 20px;
+            }
+
+
+            h1 {
+
+                font-size: 32px;
+            }
+
+
+            .rakhi {
+
+                font-size: 55px;
+            }
+
+
+            .message {
+
+                font-size: 15px;
+            }
+
+
+            .buttons {
+
+                gap: 10px;
+            }
+
+
+            #yesBtn,
+            #noBtn {
+
+                padding: 12px 20px;
+
+                font-size: 14px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =================================
+         FLOATING HEARTS
+    ================================== -->
+
+    <div id="hearts"></div>
+
+
+    <!-- =================================
+         FIRST PAGE
+    ================================== -->
+
+    <div class="card" id="mainCard">
+
+        <div class="rakhi">
+            🎀
+        </div>
+
+
+        <h1>
+            Happy Raksha Bandhan ❤️
+        </h1>
+
+
+        <p class="subtitle">
+            To the most special brother in my life...
+        </p>
+
+
+        <p class="message">
+
+            Life mein gifts toh bahut milte hain,
+            but some people themselves become a gift. 🥹❤️
+
+            <br><br>
+
+            Sooo... I have a little surprise for you. 👀
+
+        </p>
+
+
+        <!-- OPEN BUTTON -->
+
+        <button
+            class="start-btn"
+            onclick="openQuestion()">
+
+            Open Your Surprise 🎁
+
+        </button>
+
+
+        <!-- =================================
+             QUESTION BOX
+        ================================== -->
+
+        <div
+            id="questionBox"
+            class="hidden">
+
+
+            <h2>
+                So... do i want a gift from you? 🎁
+            </h2>
+
+
+            <p>
+                Choose carefully 😏
+            </p>
+
+
+            <div class="buttons">
+
+
+                <!-- YES -->
+
+                <button
+                    id="yesBtn"
+                    onclick="yesClicked()">
+
+                    YES 💗
+
+                </button>
+
+
+                <!-- NO -->
+
+                <button
+                    id="noBtn"
+                    onclick="noClicked()">
+
+                    NO 🙈
+
+                </button>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================
+         FINAL PAGE
+    ================================== -->
+
+    <div
+        class="card"
+        id="finalPage">
+
+
+        <div class="rakhi">
+            🎁
+        </div>
+
+
+        <h1>
+            You're My greatest Gift of my life ❤️
+        </h1>
+
+
+        <p class="final-message">
+
+            I don't need anything else. 🥹
+
+            <br><br>
+
+            Having you in my life is already
+            one of the best gifts I could ask for.
+
+            <br><br>
+
+            Happy Raksha Bandhan! 🎀
+
+            <br><br>
+
+            No gift can replace the bond we have. ❤️
+
+        </p>
+
+
+        <div class="big-heart">
+            💗
+        </div>
+
+
+        <p>
+            Made with lots of love ✨
+        </p>
+
+    </div>
+
+
+
+    <!-- =================================
+         JAVASCRIPT
+    ================================== -->
+
+    <script>
+
+
+        /* =========================
+           OPEN QUESTION
+        ========================= */
+
+        function openQuestion() {
+
+            document
+                .querySelector(".start-btn")
+                .style.display = "none";
+
+
+            document
+                .getElementById("questionBox")
+                .classList
+                .remove("hidden");
+        }
+
+
+
+        /* =========================
+           YES BUTTON
+        ========================= */
+
+        let clickCount = 0;
+
+
+        function yesClicked() {
+
+            clickCount++;
+
+
+            const yesButton =
+                document.getElementById("yesBtn");
+
+
+            const messages = [
+
+                "Are you sure? 👀",
+
+                "Really?? 😭",
+
+                "Think again 😂",
+
+                "Catch me if you can 😏",
+
+                "Nopeee 😂",
+
+                "Almost got me! 😭",
+
+                "Okay ONE MORE TIME 😂"
+
+            ];
+
+
+            yesButton.innerText =
+                messages[
+                    Math.min(
+                        clickCount - 1,
+                        messages.length - 1
+                    )
+                ];
+
+
+            moveYesButton();
+        }
+
+
+
+        /* =========================
+           MOVE YES BUTTON
+        ========================= */
+
+        function moveYesButton() {
+
+            const button =
+                document.getElementById("yesBtn");
+
+
+            const screenWidth =
+                window.innerWidth;
+
+
+            const screenHeight =
+                window.innerHeight;
+
+
+            const buttonWidth =
+                button.offsetWidth;
+
+
+            const buttonHeight =
+                button.offsetHeight;
+
+
+            const randomX =
+                Math.random()
+                *
+                (screenWidth - buttonWidth - 30);
+
+
+            const randomY =
+                Math.random()
+                *
+                (screenHeight - buttonHeight - 30);
+
+
+            button.style.position =
+                "fixed";
+
+
+            button.style.left =
+                randomX + "px";
+
+
+            button.style.top =
+                randomY + "px";
+        }
+
+
+
+        /* =========================
+           NO BUTTON
+        ========================= */
+
+        function noClicked() {
+
+            document
+                .getElementById("mainCard")
+                .style.display = "none";
+
+
+            document
+                .getElementById("finalPage")
+                .style.display = "block";
+
+
+            createConfetti();
+        }
+
+
+
+        /* =========================
+           CREATE HEARTS
+        ========================= */
+
+        function createHearts() {
+
+            const hearts =
+                document.getElementById("hearts");
+
+
+            const emojis = [
+                "❤️",
+                "💕",
+                "💗",
+                "💖",
+                "✨",
+                "🎀"
+            ];
+
+
+            for (let i = 0; i < 20; i++) {
+
+                const heart =
+                    document.createElement("div");
+
+
+                heart.className =
+                    "heart";
+
+
+                heart.innerText =
+                    emojis[
+                        Math.floor(
+                            Math.random()
+                            *
+                            emojis.length
+                        )
+                    ];
+
+
+                heart.style.left =
+                    Math.random() * 100 + "%";
+
+
+                heart.style.animationDuration =
+                    (4 + Math.random() * 6) + "s";
+
+
+                heart.style.animationDelay =
+                    Math.random() * 5 + "s";
+
+
+                hearts.appendChild(heart);
+            }
+        }
+
+
+
+        /* =========================
+           CONFETTI
+        ========================= */
+
+        function createConfetti() {
+
+            const emojis = [
+                "❤️",
+                "💗",
+                "💕",
+                "🎀",
+                "✨",
+                "🥹"
+            ];
+
+
+            for (let i = 0; i < 40; i++) {
+
+                const piece =
+                    document.createElement("div");
+
+
+                piece.innerText =
+                    emojis[
+                        Math.floor(
+                            Math.random()
+                            *
+                            emojis.length
+                        )
+                    ];
+
+
+                piece.style.position =
+                    "fixed";
+
+
+                piece.style.left =
+                    Math.random() * 100 + "vw";
+
+
+                piece.style.top =
+                    "-30px";
+
+
+                piece.style.fontSize =
+                    (15 + Math.random() * 25)
+                    + "px";
+
+
+                piece.style.zIndex = "999";
+
+
+                piece.style.transition =
+                    "transform 3s linear, opacity 3s";
+
+
+                document.body.appendChild(piece);
+
+
+                setTimeout(() => {
+
+                    piece.style.transform =
+                        `translateY(${window.innerHeight + 100}px) rotate(360deg)`;
+
+                    piece.style.opacity = "0";
+
+                }, 50);
+
+
+                setTimeout(() => {
+
+                    piece.remove();
+
+                }, 3500);
+
+            }
+
+        }
+
+
+
+        /* =========================
+           START HEARTS
+        ========================= */
+
+        createHearts();
+
+
+    </script>
+
+
+</body>
+
+</html>
